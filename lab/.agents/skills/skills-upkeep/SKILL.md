@@ -3,7 +3,7 @@ name: skills-upkeep
 description: Set up and maintain shared project skills. Check skill health, review dependency or setup changes, audit upstream skills, or report Skills Upkeep issues.
 license: MIT
 metadata:
-  version: "4.0.0"
+  version: "4.1.0"
 ---
 
 # Skills Upkeep
@@ -145,7 +145,7 @@ If an earlier install links into the dependency, compare its current files with 
 | A recurring workflow is specific to the project | In apply mode, create a small project skill when checked-in code, scripts or team instructions establish a repeatable procedure. Give it a task-specific description, the local paths or commands, and a way to verify the result. |
 | The package needs no special guidance, evidence is missing, or installation is restricted | Record the reason and any unresolved gap. Use version-matched official documentation for the task when available. |
 
-Leave replacements of existing skills as proposals unless the user requests the replacement. For agents sharing a linked skill, edit its project-local source once. For separate copies, apply the correction in each intended agent directory and preserve its agent-specific instructions. Verify discovery, frontmatter, relative links and the change diff. Check changed instructions and examples against the applicable rules. Run relevant trusted checks in the background or headlessly where the project supports it, and mark checks that need a suitable environment as pending. In the report, show the workspace and environment, package or setup evidence, rules preserved, skill decision and verification. Record the same evidence in the [ledger](#ledger-template). Follow the [mode and write boundaries](#choose-the-mode).
+Leave replacements of existing skills as proposals unless the user requests the replacement. For agents sharing a linked skill, edit its project-local source once. For separate copies, apply the correction in each intended agent directory and preserve its agent-specific instructions. Verify discovery, frontmatter, relative links and the change diff. Check changed instructions and examples against the applicable rules. Run relevant trusted checks in the background or headlessly where the project supports it, and mark checks that need a suitable environment as pending. In the report, show the workspace and environment, package or setup evidence, rules preserved, skill decision and verification. For skill recommendations, use the [options comparison](#compare-alternatives). Record the review evidence in the [ledger](#ledger-template). Follow the [mode and write boundaries](#choose-the-mode).
 
 When applying a local customization, record its original source and baseline in the [skill review ledger](#ledger-template) so a later review can identify what the project changed.
 
@@ -224,7 +224,7 @@ Per skill, use `skills find "<topic>"` or search skills.sh with two or three pub
 
 Check relevant skills shipped with the installed tool, the official upstream skill and public alternatives where permitted. Include the project's resolved version in the search terms, such as `<package name> 4 setup`. Use [Vet](#vet), [Read](#read) and [Compare](#compare) to judge whether a candidate improves the affected guidance for the current workspace and tool version.
 
-Tell the user which skills and sources you checked, which versions the candidates cover and why each relevant candidate fits or falls short. If none improves the guidance, say that no better skill was found in the sources checked. Offer to adapt the project skill using version-matched documentation and a focused project check. If the guidance still works, offer to document the verified compatibility. State which sources were unavailable or restricted and mark their results unverified. Apply a local edit when the user or trusted project policy already authorizes it in apply mode.
+Tell the user which skills and sources you checked, which versions the candidates cover and why each relevant candidate fits or falls short. Use [Compare alternatives](#compare-alternatives) to present the decision. If none improves the guidance, say that no better skill was found in the sources checked. Offer to adapt the project skill using version-matched documentation and a focused project check. If the guidance still works, offer to document the verified compatibility. State which sources were unavailable or restricted and mark their results unverified. Apply a local edit when the user or trusted project policy already authorizes it in apply mode.
 
 #### Vet
 
@@ -249,6 +249,16 @@ When there is a newer official revision for a skill with local edits, follow [Re
 
 Use **Update available** when comparison confirms changed guidance relevant to the project. Use **Better fit available** when a vetted alternative meets the workspace's needs better. Cite the evidence behind either status and show the proposed action.
 
+##### Compare alternatives
+
+When reporting a search for alternatives or answering a request to compare skills, show the recommended action first and explain which project requirement tips the choice. Show each viable choice, up to three total including the recommendation. A reviewed option still qualifies if a small adaptation would make it fit the workspace. State what needs adapting. When viable, include keeping the local skill or adapting it from trusted documentation as its own choice. Show the options for both report-only and apply runs.
+
+| Option and reviewed source | Best for | Fit for this project | Caveats |
+|---|---|---|---|
+| Skill and reviewed source, or local action and evidence | The concrete task or setup it handles best | Workspace, resolved tool version and setup or rules that affect fit | A prerequisite, limitation or adaptation that could affect the choice |
+
+Link upstream options to the reviewed commit or version and cite local evidence by path. Mark unverified claims as such. If only one choice fits, summarize it and name the sources checked. If no reviewed skill improves the current guidance, say so and offer a local adaptation when trusted evidence supports it. Keep the table to viable choices. After the comparison, briefly name plausible candidates that failed vetting and give the blocker for each, such as a different major version or an incompatible service requirement.
+
 #### Decide
 
 Choose one outcome per skill.
@@ -260,7 +270,7 @@ Choose one outcome per skill.
 
 #### Gaps
 
-Skip this step for named skills or globs. In a group audit, keep proposals within the group. Find topics the repo uses that no local skill covers. Read only the stack signals: dependency and build files (`package.json`, `*.csproj`, `pyproject.toml`, `go.mod` and similar), CI config, test and lint config, and the project's agent instructions, including `AGENTS.md` and any agent-specific instructions or rules. List the frameworks and tools found, drop any already covered by a local skill or installed with a source, and drop anything in the ledger marked `gap declined`. For each remaining topic that matters to how the team works, follow Search and Vet. Propose at most five, ranked by how much of the repo they touch. Proposals are suggestions only: do not run skill installs, copy files or write into the skills folder. Each proposal gets the install command, owner, installs, stars, licence, last commit and one line on why this repo needs it, plus a note to check for a same-name local skill before installing. If nothing clears the vet, say so.
+Skip this step for named skills or globs. In a group audit, keep proposals within the group. Find topics the repo uses that no local skill covers. Read only the stack signals: dependency and build files (`package.json`, `*.csproj`, `pyproject.toml`, `go.mod` and similar), CI config, test and lint config, and the project's agent instructions, including `AGENTS.md` and any agent-specific instructions or rules. List the frameworks and tools found, drop any already covered by a local skill or installed with a source, and drop anything in the ledger marked `gap declined`. For each remaining topic that matters to how the team works, follow Search, Vet and Read. Propose at most five, ranked by how much of the repo they touch. Proposals are suggestions only: do not run skill installs, copy files or write into the skills folder. Each proposal gets the install command, owner, installs, stars, licence, last commit and one line on why this repo needs it, plus a note to check for a same-name local skill before installing. If nothing clears the vet, say so.
 
 #### Edit
 
@@ -280,7 +290,7 @@ Verify the newer version or revision and the identity of the upstream maintainer
 
 Compare the actual project files and relevant supporting files with the newer official revision and the original upstream baseline, when available. Use the baseline to identify which changes came from the project and which came from upstream. If the baseline is unknown, compare what is available, explain the uncertainty and preserve local edits. Show which official sections improve the skill, which local sections still work better, and what evidence supports each decision.
 
-Offer to adopt the reviewed official revision when it is better overall and all local requirements can be preserved. If each copy has useful changes, offer a selective merge that keeps project rules and stronger local guidance. If the local copy works better, recommend keeping it. In apply mode, adopt only the reviewed revision or merge the reviewed sections as authorized. Verify the result with the project's focused checks. Keep any project pin unless changing it is authorized.
+Offer to adopt the reviewed official revision when it is better overall and all local requirements can be preserved. If each copy has useful changes, offer a selective merge that keeps project rules and stronger local guidance. If the local copy works better, recommend keeping it. Use the [options comparison](#compare-alternatives) to show the trade-offs. In apply mode, adopt only the reviewed revision or merge the reviewed sections as authorized. Verify the result with the project's focused checks. Keep any project pin unless changing it is authorized.
 
 When local guidance is stronger in any area that would benefit other users, list the specific suggestions or bugs. Offer submission as a separate follow-up, including in report-only runs. Say, for example, “I can send the maintainer a report about these findings if you’d like.” Use the verified maintainer's feedback channel and the [GitHub workflow](#resolve-the-target-and-prepare-the-draft) for GitHub issues. Include the reviewed upstream revision, affected sections, observed behavior and a proposed correction or sanitized reproduction. Keep project-specific rules and private material local. Send only when the user explicitly asks to submit the report.
 
@@ -309,7 +319,7 @@ Proposed new skills (not installed)
 | Topic | Evidence in repo | Candidate (owner/repo@skill) | Installs / stars / licence | Install command |
 ```
 
-For decisions affected by project setup, cite the workspace, environment, setup evidence and rule sources. State which guidance was adapted or set aside and which checks ran or remain pending. Follow with counts, any red flags found in candidates, anything that could not be verified, and the branch name (or "report-only, no branch"). Say plainly if nothing was worth updating. [The audit example](#audit-against-public-skills) shows the shape with illustrative values.
+Put the [options comparison](#compare-alternatives) with the applicable recommendation. For decisions affected by project setup, cite the workspace, environment, setup evidence and rule sources. State which guidance was adapted or set aside and which checks ran or remain pending. Follow with counts, any red flags found in candidates, anything that could not be verified, and the branch name (or "report-only, no branch"). Say plainly if nothing was worth updating. [The audit example](#audit-against-public-skills) shows the shape with illustrative values.
 
 ### Ledger
 
@@ -450,7 +460,12 @@ The project-specific `browser-tests` runbook is outside the public audit scope. 
 
 | Skill | Evidence and benefit | Reviewed source |
 | --- | --- | --- |
-| `tailwind-v4` | `apps/web/package.json` declares Tailwind CSS 4, and `apps/web/src/app.css` uses CSS-first configuration. The candidate covers that setup and fills a gap in the installed guidance. | `example-org/tailwind-skills@f4e5d6c`, MIT, 4,200 installs, 650 stars, last commit 2026-11-20. |
+| `tailwind-v4` | `apps/web/package.json` declares Tailwind CSS 4, and `apps/web/src/app.css` keeps the theme in a single stylesheet. Recommend this candidate because its examples match that layout. | `example-org/tailwind-skills@f4e5d6c`, MIT, 4,200 installs, 650 stars, last commit 2026-11-20. |
+
+| Option and reviewed source | Best for | Fit for this project | Caveats |
+|---|---|---|---|
+| Install `example-org/tailwind-skills@f4e5d6c` (`tailwind-v4`) | Setting up a single app with CSS-first theme configuration | Its Tailwind 4 examples match `apps/web/src/app.css`. | Gives only a short example for sharing theme tokens across packages. |
+| Install `example-org/css-recipes@a1b2c3d` (`tailwind-recipes`) | Sharing Tailwind 4 theme tokens across apps | Its CSS-first guidance works in `apps/web` and could help if a second app uses the same theme. | Most examples introduce a shared stylesheet package. Adapt those examples before applying them to the current single-app setup. |
 
 Before using the example command, check for a same-name project skill and confirm that the source still matches the reviewed revision.
 
@@ -467,7 +482,7 @@ npx skills add example-org/tailwind-skills --skill tailwind-v4 --copy
 
 Reviewed 2 skills. Proposed 1 local improvement and 1 install. Verification of the proposed edit is pending. No branch or file changes were made.
 
-The ledger records how each relevant audit finding affected the decision. For example, a provider warned that `example-org/code-review@111aaaa` sends data to an external URL. The reviewer checked the cited file and its helper scripts at `example-org/code-review@222bbbb` and found the external call had been removed. The ledger links the warning, records both revisions and explains why the warning did not block the replacement proposal. Stars for `example-org/tailwind-skills` are unverified.
+The ledger records how each relevant audit finding affected the decision. For example, a provider warned that `example-org/code-review@111aaaa` sends data to an external URL. The reviewer checked the cited file and its helper scripts at `example-org/code-review@222bbbb` and found the external call had been removed. The ledger links the warning, records both revisions and explains why the warning did not block the replacement proposal.
 
 ## License
 
