@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { verifyInstalls } from './verify-installs.mjs';
+import { catalogSkillNames, verifyInstalls } from './verify-installs.mjs';
 
 const lab = fileURLToPath(new URL('../', import.meta.url));
 const catalog = join(lab, '..');
@@ -15,8 +15,7 @@ const unreviewed = 'queue-export';
 const agents = ['.agents', '.claude'];
 const cliPackage = 'skills@1.9.0';
 const catalogSkills = join(catalog, 'skills');
-const catalogNames = readdirSync(catalogSkills, { withFileTypes: true })
-  .filter(entry => entry.isDirectory()).map(entry => entry.name);
+const catalogNames = catalogSkillNames(catalogSkills);
 const npmCli = process.env.npm_execpath;
 assert.ok(npmCli, 'Run via npm run skills:bundle-test');
 

@@ -462,24 +462,24 @@ The project-specific `browser-tests` runbook is outside the public audit scope. 
 
 | Skill | Evidence and benefit | Reviewed source |
 | --- | --- | --- |
-| `tailwind-v4` | `apps/web/package.json` declares Tailwind CSS 4, and `apps/web/src/app.css` keeps the theme in a single stylesheet. Recommend this candidate because its examples match that layout. | `example-org/tailwind-skills@f4e5d6c`, MIT, 4,200 installs, 650 stars, last commit 2026-11-20. |
+| `tailwind-v4` | `apps/web/package.json` declares Tailwind CSS 4, and `apps/web/src/app.css` keeps the theme in a single stylesheet. Recommend this candidate because its examples match that layout. | `example-org/tailwind-skills@f4e5d6c3b70f2ebd9b3ac626df86d6a980bce412`, MIT, 4,200 installs, 650 stars, last commit 2026-11-20. |
 
 | Option and reviewed source | Best for | Fit for this project | Caveats |
 |---|---|---|---|
-| Install `example-org/tailwind-skills@f4e5d6c` (`tailwind-v4`) | Setting up a single app with CSS-first theme configuration | Its Tailwind 4 examples match `apps/web/src/app.css`. | Gives only a short example for sharing theme tokens across packages. |
+| Install `example-org/tailwind-skills@f4e5d6c3b70f2ebd9b3ac626df86d6a980bce412` (`tailwind-v4`) | Setting up a single app with CSS-first theme configuration | Its Tailwind 4 examples match `apps/web/src/app.css`. | Gives only a short example for sharing theme tokens across packages. |
 | Install `example-org/css-recipes@a1b2c3d` (`tailwind-recipes`) | Sharing Tailwind 4 theme tokens across apps | Its CSS-first guidance works in `apps/web` and could help if a second app uses the same theme. | Most examples introduce a shared stylesheet package. Adapt those examples before applying them to the current single-app setup. |
 
 Before using the example command, check for a same-name project skill and confirm that the source still matches the reviewed revision.
 
 ```sh
-npx skills add example-org/tailwind-skills --skill tailwind-v4 --copy
+npx skills add example-org/tailwind-skills@f4e5d6c3b70f2ebd9b3ac626df86d6a980bce412 --skill tailwind-v4 --copy
 ```
 
 #### Proposed ledger entries
 
 | Skill | Reviewed | Next due | Proposed entry |
 | --- | --- | --- | --- |
-| `unit-test-react` | 2026-11-26 | — | Review now. Update the version 3 example for locked Vitest `4.0.0` and run the workspace test. |
+| `unit-test-react` | 2026-11-26 | 2027-02-24 | Review now. Update the version 3 example for locked Vitest `4.0.0` and run the workspace test. |
 | `vercel-react-best-practices` | 2026-11-26 | 2027-02-24 | Keep the current guidance for the checkout app’s React workflow. |
 
 Reviewed 2 skills. Proposed 1 local improvement and 1 install. Verification of the proposed edit is pending. No branch or file changes were made.

@@ -70,7 +70,7 @@ jobs:
           git -c core.autocrlf=false archive --format=zip --prefix=skills-upkeep/ \
             --output="skills-upkeep-$RELEASE_TAG.zip" HEAD:skills/skills-upkeep \
             SKILL.md
-      - name: Attach the ZIP to the release
+      - name: Attach and verify the downloadable ZIP
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
@@ -81,6 +81,8 @@ jobs:
           if ! grep -Fxq -- "$asset" <<< "$assets"; then
             gh release upload "$RELEASE_TAG" "$asset"
           fi
+          gh release download "$RELEASE_TAG" --pattern "$asset" --dir "$RUNNER_TEMP"
+          python3 .github/scripts/check_release_zip.py "$RUNNER_TEMP/$asset" skills/skills-upkeep/SKILL.md
 
   refresh:
     needs: package

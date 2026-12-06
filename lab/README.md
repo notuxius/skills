@@ -20,7 +20,7 @@ npm run skills:verify -- ..
 npm run skills:bundle-test
 ```
 
-Run `npm run skills:public-test` separately to check installation from the live catalog. CI runs that check on manual dispatch.
+Run `npm run skills:public-test` separately to verify a fresh install of every skill from the live catalog and selective upgrades of the four original roles. CI runs that check on manual dispatch.
 
 To run all four live Skills Upkeep scenarios in the background, start these commands from `lab/` with Python and the signed-in agent CLIs.
 

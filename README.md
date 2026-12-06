@@ -172,13 +172,13 @@ Create a draft release for the verified tag and attach the ZIP before publishing
 git -c core.autocrlf=false archive --format=zip --prefix=skills-upkeep/ --output=skills-upkeep-v4.2.1.zip v4.2.1:skills/skills-upkeep SKILL.md
 ```
 
-Download the draft asset and verify that its `SKILL.md` matches the tagged file before publishing. The release workflow checks the tag again and refreshes the skills.sh listing after confirming the ZIP is attached.
+Download the draft asset and verify that its `SKILL.md` matches the tagged file before publishing. On publication and on reruns, the release job downloads the attached ZIP, checks its file list and compares `SKILL.md` byte for byte with the tag.
 
 The ZIP contains one file at `skills-upkeep/SKILL.md`, with the workflow guidance, ledger template, examples, and MIT notice inline. The [support queue lab](lab/) and [eval scenarios](evals/skills-upkeep.md) stay in the repository source archive.
 
 Download the [v4.2.1 release ZIP](https://github.com/notuxius/skills/releases/download/v4.2.1/skills-upkeep-v4.2.1.zip) or find the ZIP for a newer version in the [latest release](https://github.com/notuxius/skills/releases/latest). To publish to Agensi, upload the verified ZIP from the existing listing’s edit page in Creator Studio. Set the version and changelog, then compare the files Agensi serves after approval with the ZIP. [Agensi update guide](https://www.agensi.io/docs/updates)
 
-After release validation and ZIP packaging succeed, the workflow temporarily installs the tagged revision to refresh the public skills.sh listing. CI checks every installed file against that revision. After five minutes, a public snapshot that exactly matches another revision on the default branch passes with a warning. The warning identifies the commit and says whether the snapshot is newer or indexing is still pending. An unrecognized snapshot or an unavailable download fails the check. The install sends the Skills CLI's install telemetry and can contribute to the public install count. [skills.sh FAQ](https://skills.sh/docs/faq#how-is-the-leaderboard-ranked)
+After ZIP verification succeeds, the workflow temporarily installs the tagged revision to refresh the public skills.sh listing. CI checks every installed file against that revision. After five minutes, a public snapshot that exactly matches another revision on the default branch passes with a warning. The warning identifies the commit and says whether the snapshot is newer or indexing is still pending. An unrecognized snapshot or an unavailable download fails the check. The install sends the Skills CLI's install telemetry and can contribute to the public install count. [skills.sh FAQ](https://skills.sh/docs/faq#how-is-the-leaderboard-ranked)
 
 ## Find Skills Upkeep
 
