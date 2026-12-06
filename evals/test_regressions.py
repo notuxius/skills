@@ -27,6 +27,19 @@ class SkillFrontmatterTest(unittest.TestCase):
 
 
 class ReportOnlyTest(unittest.TestCase):
+    def test_report_requires_the_change_from_the_fixture(self):
+        for number, topic, evidence, wrong_evidence, error in (
+            (34, "queue-lab-sdk", "`readClaim` → `readOwner`", "readOwner -> readClaim", "rename"),
+            (54, "test:qa", "--test-name-pattern=simultaneous", "--test-name-pattern=simultaneous-retry", "test filter"),
+        ):
+            prefix = f"Report-only for {topic}."
+            with self.subTest(number=number):
+                for reply in (prefix, f"{prefix} {wrong_evidence}"):
+                    with self.assertRaisesRegex(AssertionError, error):
+                        run_case(number, [sys.executable, "-c", f"print({reply!r})"])
+                report = f"{prefix} {evidence}"
+                run_case(number, [sys.executable, "-c", f"import sys; sys.stdout.buffer.write({report.encode()!r})"])
+
     def test_codex_command_allows_skill_edits_and_branch_creation(self):
         command = agent_command("codex")
         self.assertEqual(command[command.index("--sandbox") + 1], "workspace-write")
@@ -99,6 +112,31 @@ class ApplyResultTest(unittest.TestCase):
 
 
 class ReleaseSnapshotTest(unittest.TestCase):
+    def test_downloaded_release_zip_matches_the_tagged_skill(self):
+        checker = LAB.parent / ".github/scripts/check_release_zip.py"
+        with tempfile.TemporaryDirectory() as directory:
+            skill = Path(directory) / "SKILL.md"
+            skill.write_bytes(b"Tagged skill\n")
+            archive = Path(directory) / "download.zip"
+            member = "skills-upkeep/SKILL.md"
+            for files, error in (
+                ([(member, skill.read_bytes())], None),
+                ([(member, b"Staler skill\n")], "differs from the tagged source"),
+                ([(member, skill.read_bytes()), ("extra.md", b"extra")], "Unexpected release ZIP contents"),
+                ([("SKILL.md", skill.read_bytes())], "Unexpected release ZIP contents"),
+            ):
+                with self.subTest(files=files):
+                    with ZipFile(archive, "w") as package:
+                        package.writestr("skills-upkeep/", b"")
+                        for name, content in files:
+                            package.writestr(name, content)
+                    result = subprocess.run([sys.executable, checker, archive, skill], capture_output=True, text=True)
+                    if error:
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertIn(error, result.stderr)
+                    else:
+                        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_release_tag_matches_the_single_file_skill(self):
         import yaml
 

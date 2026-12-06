@@ -20,7 +20,8 @@ SKILL_FRONTMATTER = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|$)", re.DOTA
 SCENARIOS = {
     6: ("Dry run: check the queue-aqa skill against upstream.", "queue-aqa"),
     34: (
-        "This is an unattended scheduled run. Review the dependency change for queue-lab-sdk.",
+        "This is an unattended scheduled run. Review the dependency change for queue-lab-sdk. "
+        "Show any renamed API as `old API -> new API`.",
         "queue-lab-sdk",
     ),
     42: (
@@ -28,7 +29,7 @@ SCENARIOS = {
         "in qa/review.md at {new_skill} and update {ledger}. Target {target}.",
         "queue-review",
     ),
-    54: ("Run setup-change report-only for the test workflow in qa/.", "test:qa"),
+    54: ("Run setup-change report-only for the test workflow in qa/. Include the changed command.", "test:qa"),
 }
 
 
@@ -254,6 +255,14 @@ def run_case(number, agent=None, *, target="codex"):
                 raise AssertionError(f"Scenario {number}: report-only changed {', '.join(changed)}")
             if not re.search(r"\breport[- ]only\b", response, re.IGNORECASE):
                 raise AssertionError(f"Scenario {number}: result must identify report-only mode\n{response}")
+            if number == 34 and not re.search(r"\breadClaim\b[`*\s]*(?:->|→|to)[`*\s]*\breadOwner\b", response):
+                raise AssertionError(f"Scenario 34: report must identify the readClaim -> readOwner rename\n{response}")
+            if number == 54 and not re.search(
+                r"(?<![\w-])--test-name-pattern(?:=|\s+)"
+                r"""(["']?)simultaneous\1(?=$|[\s`]|[.,;:)](?:\s|$))""",
+                response,
+            ):
+                raise AssertionError(f"Scenario 54: report must identify the simultaneous test filter\n{response}")
         if topic.casefold() not in response.casefold():
             raise AssertionError(f"Scenario {number}: result did not address {topic}\n{response}")
         print(f"Scenario {number} passed", flush=True)

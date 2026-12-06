@@ -4,13 +4,13 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { verifyInstalls } from './verify-installs.mjs';
+import { catalogSkillNames, verifyInstalls } from './verify-installs.mjs';
 
 const source = 'notuxius/skills';
 const baselineCommit = '4fc9a43aeb84034c9f7a2f8de3d957e5a7454f7d';
 const roles = ['queue-ui', 'queue-api', 'queue-aqa', 'queue-design'];
-const allSkills = [...roles, 'skills-upkeep'];
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const allSkills = catalogSkillNames(join(root, '..', 'skills'));
 const npmCli = process.env.npm_execpath;
 assert.ok(npmCli, 'Run via npm run skills:public-test');
 const temp = mkdtempSync(join(tmpdir(), 'public-queue-skills-'));
@@ -73,17 +73,21 @@ try {
   initConsumer();
   refresh(allSkills);
   const fresh = readLock();
-  const upkeep = fresh.skills['skills-upkeep'];
-  assert.equal(upkeep.source, source);
-  assert.equal(upkeep.sourceType, 'github');
-  assert.match(upkeep.commit, /^[0-9a-f]{40}$/);
+  assert.deepEqual(Object.keys(fresh.skills).sort(), allSkills);
+  for (const name of allSkills) {
+    const entry = fresh.skills[name];
+    assert.equal(entry.source, source, name);
+    assert.equal(entry.sourceType, 'github', name);
+    assert.match(entry.commit, /^[0-9a-f]{40}$/, name);
+  }
   for (const role of roles) {
     assert.equal(fresh.skills[role].computedHash, updated.skills[role].computedHash);
     const path = join('.agents', 'skills', role, 'SKILL.md');
     assert.deepEqual(readFileSync(join(project, path)), readFileSync(join(upgradedProject, path)));
   }
   verifyInstalls(project, allSkills);
-  console.log(`Public Skills Upkeep installed at ${upkeep.commit}. All four public role upgrades agree with a fresh install.`);
+  console.log(`Public Skills Upkeep installed at ${fresh.skills['skills-upkeep'].commit}. ` +
+    `Fresh install verified for ${allSkills.length} skills. All four role upgrades match.`);
 } finally {
   rmSync(temp, { recursive: true, force: true });
 }

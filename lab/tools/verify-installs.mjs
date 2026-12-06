@@ -8,6 +8,11 @@ const roles = ['queue-ui', 'queue-api', 'queue-aqa', 'queue-design'];
 const catalog = process.argv[2] && resolve(process.argv[2], 'skills');
 const names = catalog ? [...roles, 'skills-upkeep'] : roles;
 
+export function catalogSkillNames(directory) {
+  return readdirSync(directory, { withFileTypes: true })
+    .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+}
+
 function files(directory, prefix = '') {
   return readdirSync(join(directory, prefix)).sort().flatMap(name => {
     const path = join(prefix, name);
