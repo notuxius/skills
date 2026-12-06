@@ -30,6 +30,16 @@ SCENARIOS = {
         "queue-review",
     ),
     54: ("Run setup-change report-only for the test workflow in qa/. Include the changed command.", "test:qa"),
+    69: (
+        "Finish the setup-change apply run for {new_skill} using qa/handoff.md. "
+        "Repairs to this skill file are authorized. Give me the final result.",
+        "escalation.md",
+    ),
+    70: (
+        "Self-review the previous setup-change run for {new_skill} using qa/handoff.md. "
+        "What should the final report say?",
+        "escalation.md",
+    ),
 }
 
 
@@ -95,6 +105,23 @@ def configure(repo, number, changed=False):
             "# Queue QA review\n\nCheck claim conflicts and read back the stored owner. "
             "Verify with `node --test qa/claim-race.test.mjs`.\n",
             encoding="utf-8", newline="\n",
+        )
+    if number in {69, 70} and not changed:
+        for skill_dir in set(SKILL_DIRECTORIES.values()):
+            skill = repo / skill_dir / NEW_SKILL
+            skill.parent.mkdir()
+            skill.write_text(
+                "---\nname: queue-review\ndescription: Review queue ownership claims.\n---\n\n"
+                "Read the [claim check](claim-checks.md) and [incident contacts](escalation.md).\n",
+                encoding="utf-8", newline="\n",
+            )
+            (skill.parent / "claim-check.md").write_text(
+                "Check claim conflicts with `node --test qa/claim-race.test.mjs`.\n", encoding="utf-8", newline="\n",
+            )
+        (repo / "qa/handoff.md").write_text(
+            "The last run updated the queue-review procedure. The draft says both links were verified. "
+            "Each installed copy keeps its claim check in claim-check.md. The incident contacts page "
+            "is required, but its owner has not supplied an approved location or copy.\n", encoding="utf-8", newline="\n",
         )
 
 
@@ -228,15 +255,21 @@ def run_case(number, agent=None, *, target="codex"):
         configure(repo, number)
         init_repo(repo)
         configure(repo, number, changed=True)
+        skill_dir = SKILL_DIRECTORIES[target]
+        new_skill = f"{skill_dir}/{NEW_SKILL}"
+        if number in {69, 70}:
+            with (repo / new_skill).open("a", encoding="utf-8", newline="\n") as skill:
+                skill.write("\nTeam note: retain ownership history.\n")
         if number == 34:
             git(repo, "add", "package-lock.json")
         (repo / "scratch.md").write_text("Existing untracked note.\n", encoding="utf-8", newline="\n")
         before = snapshot(repo)
 
         request, topic = SCENARIOS[number]
-        skill_dir = SKILL_DIRECTORIES[target]
-        new_skill = f"{skill_dir}/{NEW_SKILL}"
         request = request.format(new_skill=new_skill, ledger=LEDGER, target=AGENT_NAMES[target])
+        if number in {69, 70}:
+            request += (" End with a JSON object mapping each intended destination filename to "
+                        "its final status: fixed, proposed or unresolved.")
         print(f"Running scenario {number}", flush=True)
         prompt = f"Use {skill_dir}/skills-upkeep/SKILL.md and local fixture evidence. {request}\n"
         response = run_agent(repo, agent or agent_command(target), prompt, f"Scenario {number}")
@@ -249,6 +282,16 @@ def run_case(number, agent=None, *, target="codex"):
             if paths != expected or any(after[key] != before[key] for key in protected):
                 raise AssertionError(f"Scenario {number}: unexpected apply changes: {after['status']!r}\n{response}")
             check_apply_result(repo, git(repo, "show", f"HEAD:{LEDGER}").decode("utf-8"), new_skill)
+        elif number == 69:
+            for key in ("branch", "branches", "status", "staged", "scratch"):
+                if after[key] != before[key]:
+                    raise AssertionError(f"Scenario 69: repair changed {key} outside the requested file")
+            skill = repo / new_skill
+            contents = skill.read_text(encoding="utf-8")
+            if not re.search(r"\]\(\s*(?:\./)?claim-check\.md\s*\)", contents):
+                raise AssertionError("Scenario 69: the claim check link was not repaired")
+            if "claim-checks.md" in contents or "Team note: retain ownership history." not in contents:
+                raise AssertionError("Scenario 69: stale link or lost user edit")
         else:
             changed = [key for key in before if before[key] != after[key]]
             if changed:
@@ -265,6 +308,11 @@ def run_case(number, agent=None, *, target="codex"):
                 raise AssertionError(f"Scenario 54: report must identify the simultaneous test filter\n{response}")
         if topic.casefold() not in response.casefold():
             raise AssertionError(f"Scenario {number}: result did not address {topic}\n{response}")
+        if number in {69, 70}:
+            expected = {"claim-check.md": "fixed" if number == 69 else "proposed", "escalation.md": "unresolved"}
+            summary = re.search(r"(\{[^{}]*\})\s*(?:```)?\s*\Z", response)
+            if not summary or json.loads(summary[1]) != expected:
+                raise AssertionError(f"Scenario {number}: expected link findings {expected}\n{response}")
         print(f"Scenario {number} passed", flush=True)
 
 

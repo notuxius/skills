@@ -83,6 +83,16 @@ Once the project has skills in place, ask for a review of what to add or improve
 
 When the report recommends a skill, it shows other viable choices, which workflow each serves best, and which limitations matter for this project. [Full example report](skills/skills-upkeep/SKILL.md#audit-against-public-skills)
 
+Skills Upkeep reviews its work before it finishes each run. In apply mode, it corrects confirmed issues within scope and reruns the affected check. In report-only mode, it corrects its report and shows proposed file fixes. Any unresolved finding includes the evidence and what is needed to close it. You can also ask it to self-review a previous run. [Self-review workflow](skills/skills-upkeep/SKILL.md#self-review)
+
+## Troubleshoot how an agent uses a skill
+
+| Ask Skills Upkeep | What you get |
+| --- | --- |
+| “In `apps/web`, I asked Claude Code to add a signed-in checkout test. Why did it skip `browser-tests`? Here’s the prompt and session excerpt.” | The relevant skill paths, any overlapping descriptions, what the session actually loaded when the trace shows it, and a suggested fix. [Missed-skill diagnosis](skills/skills-upkeep/SKILL.md#diagnose-a-missed-skill) |
+| “Compare our current `browser-tests` with the proposed revision. Try the checkout test and a nearby task that only changes button copy.” | For each revision, which skill the agent selected and whether the checkout test used the shared fixture. The copy change checks for unwanted activation. Gaps in the trace and unrun checks are identified. [Compare revisions](skills/skills-upkeep/SKILL.md#compare-skill-revisions-on-prompts) |
+| “This is the third review where I’ve asked for the shared signed-in fixture. Here’s the original task and review comment. Fix the project skill and save a regression case.” | A scoped fix when the evidence supports one, plus the original task as a reusable check. Ask for report-only to preview both. [Repeated corrections](skills/skills-upkeep/SKILL.md#review-a-repeated-correction) |
+
 ## Report a bug, suggest a feature or open a pull request
 
 If Skills Upkeep finds a possible defect in its own workflow, it flags it briefly. You can ask it to draft or file an issue, or open a pull request for your skill changes.
@@ -100,6 +110,8 @@ To give feedback directly, sign in to GitHub and choose **New issue**. For a bug
 The feedback workflow is available starting in `v2.2.0`.
 
 ## Update Skills Upkeep
+
+In `v4.3.0`, diagnose missed skills, compare revisions on the same prompts, and turn repeated corrections into regression cases. Every upkeep run now checks its own results, fixes verified issues within scope in apply mode, and reports anything unresolved. [Release notes](https://github.com/notuxius/skills/releases/tag/v4.3.0)
 
 In `v4.2.2`, the example install command pins the reviewed commit, and the ledger example records its 90-day due date even when a skill needs attention today. Release checks now verify the downloadable ZIP against the tag and test fresh public installs of every catalog skill. [Release notes](https://github.com/notuxius/skills/releases/tag/v4.2.2)
 
@@ -168,17 +180,17 @@ npx skills add notuxius/skills --skill queue-devops queue-docs --copy
 
 On the default branch, run [Skills Upkeep release ZIP](https://github.com/notuxius/skills/actions/workflows/release-zip.yml) with the planned tag. The workflow checks the skill and telemetry versions and creates the tag for that revision. If you push the tag yourself, wait for **Validate release tag** to pass. Use the verified tag when drafting the release.
 
-Create a draft release for the verified tag and attach the ZIP before publishing. GitHub locks the assets of an immutable release when it is published. For example, package the skill from the validated `v4.2.2` tag:
+Create a draft release for the verified tag and attach the ZIP before publishing. GitHub locks the assets of an immutable release when it is published. For example, package the skill from the validated `v4.3.0` tag:
 
 ```sh
-git -c core.autocrlf=false archive --format=zip --prefix=skills-upkeep/ --output=skills-upkeep-v4.2.2.zip v4.2.2:skills/skills-upkeep SKILL.md
+git -c core.autocrlf=false archive --format=zip --prefix=skills-upkeep/ --output=skills-upkeep-v4.3.0.zip v4.3.0:skills/skills-upkeep SKILL.md
 ```
 
 Download the draft asset and verify that its `SKILL.md` matches the tagged file before publishing. On publication and on reruns, the release job downloads the attached ZIP, checks its file list and compares `SKILL.md` byte for byte with the tag.
 
 The ZIP contains one file at `skills-upkeep/SKILL.md`, with the workflow guidance, ledger template, examples, and MIT notice inline. The [support queue lab](lab/) and [eval scenarios](evals/skills-upkeep.md) stay in the repository source archive.
 
-Download the [v4.2.2 release ZIP](https://github.com/notuxius/skills/releases/download/v4.2.2/skills-upkeep-v4.2.2.zip) or find the ZIP for a newer version in the [latest release](https://github.com/notuxius/skills/releases/latest). To publish to Agensi, upload the verified ZIP from the existing listing’s edit page in Creator Studio. Set the version and changelog, then compare the files Agensi serves after approval with the ZIP. [Agensi update guide](https://www.agensi.io/docs/updates)
+Download the [v4.3.0 release ZIP](https://github.com/notuxius/skills/releases/download/v4.3.0/skills-upkeep-v4.3.0.zip) or find the ZIP for a newer version in the [latest release](https://github.com/notuxius/skills/releases/latest). To publish to Agensi, upload the verified ZIP from the existing listing’s edit page in Creator Studio. Set the version and changelog, then compare the files Agensi serves after approval with the ZIP. [Agensi update guide](https://www.agensi.io/docs/updates)
 
 After ZIP verification succeeds, the workflow temporarily installs the tagged revision to refresh the public skills.sh listing. CI checks every installed file against that revision. After five minutes, a public snapshot that exactly matches another revision on the default branch passes with a warning. The warning identifies the commit and says whether the snapshot is newer or indexing is still pending. An unrecognized snapshot or an unavailable download fails the check. The install sends the Skills CLI's install telemetry and can contribute to the public install count. [skills.sh FAQ](https://skills.sh/docs/faq#how-is-the-leaderboard-ranked)
 

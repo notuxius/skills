@@ -22,7 +22,7 @@ npm run skills:bundle-test
 
 Run `npm run skills:public-test` separately to verify a fresh install of every skill from the live catalog and selective upgrades of the four original roles. CI runs that check on manual dispatch.
 
-To run all four live Skills Upkeep scenarios in the background, start these commands from `lab/` with Python and the signed-in agent CLIs.
+To run the live Skills Upkeep scenarios in the background, start these commands from `lab/` with Python and the signed-in agent CLIs.
 
 ```sh
 python -m pip install -r ../evals/requirements.txt
