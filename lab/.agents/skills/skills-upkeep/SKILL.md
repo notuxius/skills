@@ -3,7 +3,7 @@ name: skills-upkeep
 description: Set up and maintain shared project skills. Check skill health, review dependency or setup changes, audit upstream skills, or report Skills Upkeep issues.
 license: MIT
 metadata:
-  version: "4.2.0"
+  version: "4.2.1"
 ---
 
 # Skills Upkeep
