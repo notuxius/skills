@@ -111,6 +111,8 @@ The feedback workflow is available starting in `v2.2.0`.
 
 ## Update Skills Upkeep
 
+In `v4.3.0`, diagnose missed skills, compare revisions on the same prompts, and turn repeated corrections into regression cases. Every upkeep run now checks its own results, fixes verified issues within scope in apply mode, and reports anything unresolved. [Release notes](https://github.com/notuxius/skills/releases/tag/v4.3.0)
+
 In `v4.2.2`, the example install command pins the reviewed commit, and the ledger example records its 90-day due date even when a skill needs attention today. Release checks now verify the downloadable ZIP against the tag and test fresh public installs of every catalog skill. [Release notes](https://github.com/notuxius/skills/releases/tag/v4.2.2)
 
 In `v4.2.1`, the downloadable ZIP is included in the immutable GitHub release. [Release notes](https://github.com/notuxius/skills/releases/tag/v4.2.1)
@@ -178,17 +180,17 @@ npx skills add notuxius/skills --skill queue-devops queue-docs --copy
 
 On the default branch, run [Skills Upkeep release ZIP](https://github.com/notuxius/skills/actions/workflows/release-zip.yml) with the planned tag. The workflow checks the skill and telemetry versions and creates the tag for that revision. If you push the tag yourself, wait for **Validate release tag** to pass. Use the verified tag when drafting the release.
 
-Create a draft release for the verified tag and attach the ZIP before publishing. GitHub locks the assets of an immutable release when it is published. For example, package the skill from the validated `v4.2.2` tag:
+Create a draft release for the verified tag and attach the ZIP before publishing. GitHub locks the assets of an immutable release when it is published. For example, package the skill from the validated `v4.3.0` tag:
 
 ```sh
-git -c core.autocrlf=false archive --format=zip --prefix=skills-upkeep/ --output=skills-upkeep-v4.2.2.zip v4.2.2:skills/skills-upkeep SKILL.md
+git -c core.autocrlf=false archive --format=zip --prefix=skills-upkeep/ --output=skills-upkeep-v4.3.0.zip v4.3.0:skills/skills-upkeep SKILL.md
 ```
 
 Download the draft asset and verify that its `SKILL.md` matches the tagged file before publishing. On publication and on reruns, the release job downloads the attached ZIP, checks its file list and compares `SKILL.md` byte for byte with the tag.
 
 The ZIP contains one file at `skills-upkeep/SKILL.md`, with the workflow guidance, ledger template, examples, and MIT notice inline. The [support queue lab](lab/) and [eval scenarios](evals/skills-upkeep.md) stay in the repository source archive.
 
-Download the [v4.2.2 release ZIP](https://github.com/notuxius/skills/releases/download/v4.2.2/skills-upkeep-v4.2.2.zip) or find the ZIP for a newer version in the [latest release](https://github.com/notuxius/skills/releases/latest). To publish to Agensi, upload the verified ZIP from the existing listing’s edit page in Creator Studio. Set the version and changelog, then compare the files Agensi serves after approval with the ZIP. [Agensi update guide](https://www.agensi.io/docs/updates)
+Download the [v4.3.0 release ZIP](https://github.com/notuxius/skills/releases/download/v4.3.0/skills-upkeep-v4.3.0.zip) or find the ZIP for a newer version in the [latest release](https://github.com/notuxius/skills/releases/latest). To publish to Agensi, upload the verified ZIP from the existing listing’s edit page in Creator Studio. Set the version and changelog, then compare the files Agensi serves after approval with the ZIP. [Agensi update guide](https://www.agensi.io/docs/updates)
 
 After ZIP verification succeeds, the workflow temporarily installs the tagged revision to refresh the public skills.sh listing. CI checks every installed file against that revision. After five minutes, a public snapshot that exactly matches another revision on the default branch passes with a warning. The warning identifies the commit and says whether the snapshot is newer or indexing is still pending. An unrecognized snapshot or an unavailable download fails the check. The install sends the Skills CLI's install telemetry and can contribute to the public install count. [skills.sh FAQ](https://skills.sh/docs/faq#how-is-the-leaderboard-ranked)
 
