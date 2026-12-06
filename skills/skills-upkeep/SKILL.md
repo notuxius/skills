@@ -3,7 +3,7 @@ name: skills-upkeep
 description: Set up and maintain shared project skills. Check skill health, review dependency or setup changes, audit upstream skills, or report Skills Upkeep issues.
 license: MIT
 metadata:
-  version: "4.1.0"
+  version: "4.2.0"
 ---
 
 # Skills Upkeep
@@ -26,6 +26,8 @@ For routine implementation, tests and reviews, follow the project's instructions
 ## Optional tools
 
 Choose tools based on the workflow. A local review reads the checkout. Apply mode uses write access for approved edits. Use available Git history, web access, an installed Skills CLI, or authorized GitHub access when the requested work calls for it.
+
+For repeatable, deterministic work, use an existing tool or script when it can return the needed result with less model context. Suggest a new script when the expected token savings across repeated runs justify maintaining it.
 
 ## Choose the mode
 
