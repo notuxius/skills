@@ -83,6 +83,8 @@ Once the project has skills in place, ask for a review of what to add or improve
 
 When the report recommends a skill, it shows other viable choices, which workflow each serves best, and which limitations matter for this project. [Full example report](skills/skills-upkeep/SKILL.md#audit-against-public-skills)
 
+Skills Upkeep reviews its work before it finishes each run. In apply mode, it corrects confirmed issues within scope and reruns the affected check. In report-only mode, it corrects its report and shows proposed file fixes. Any unresolved finding includes the evidence and what is needed to close it. You can also ask it to self-review a previous run. [Self-review workflow](skills/skills-upkeep/SKILL.md#self-review)
+
 ## Troubleshoot how an agent uses a skill
 
 | Ask Skills Upkeep | What you get |

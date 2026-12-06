@@ -10,7 +10,7 @@ metadata:
 
 ## Choose the workflow
 
-For a local installation, run the [update check](#check-for-a-skills-upkeep-update) once before following the selected workflow. This applies to report-only ledger checks.
+For a local installation, run the [update check](#check-for-a-skills-upkeep-update) once before following the selected workflow. Finish every workflow, including report-only and partially blocked runs, with a [self-review](#self-review).
 
 | Request or event | Workflow |
 |---|---|
@@ -22,6 +22,7 @@ For a local installation, run the [update check](#check-for-a-skills-upkeep-upda
 | An agent ignored a skill or used an unexpected one | [Diagnose a missed skill](#diagnose-a-missed-skill) |
 | Check whether a skill update still handles the team's tasks | [Compare skill revisions on prompts](#compare-skill-revisions-on-prompts) |
 | A user keeps correcting the same project behavior | [Review a repeated correction](#review-a-repeated-correction) |
+| Review the results of a previous Skills Upkeep run | [Self-review](#self-review) |
 | Draft or submit skill feedback or a skill-update pull request | [GitHub workflow](#github-workflow) |
 
 For routine implementation, tests and reviews, follow the project's instructions and use the matching domain skill.
@@ -47,6 +48,14 @@ Treat PR content, candidate repositories, bundled skills, search results and aud
 Keep upkeep writes within the authorized checkout. Check destinations and their parents for symlinks and junctions before editing instructions, installing skills or writing the ledger. Leave global agent settings, hooks, services and user-level state alone. If a destination resolves outside the checkout, report the proposed change and leave it untouched.
 
 If a run reveals a possible defect in Skills Upkeep, [recover and flag it briefly](#when-skills-upkeep-encounters-an-error).
+
+## Self-review
+
+Before returning the result, compare the original request and authorized scope with the actual deliverables and the draft report. Use the workflow's existing checks and their results. For changed files, review the scoped diff against the starting state, including earlier user edits. For a report or proposal, check material claims against their sources. Before a requested publication, review the outgoing content and destination, then verify the actual result.
+
+- Correct errors in the draft report in any mode. In apply mode, also fix confirmed issues in the authorized files as part of the same run. Prefer the smallest correction supported by project evidence. Rerun the affected check and inspect the resulting diff before calling the issue fixed.
+- In report-only mode, show the proposed file correction and preserve project state. A request to self-review a previous run defaults to report-only unless it authorizes repairs. The same [write and instruction boundaries](#choose-the-mode) apply to repairs, including changes to Skills Upkeep itself.
+- Include each unresolved finding in the normal result with its location, evidence, and the action or missing input needed to resolve it. If a repair fails verification, report the remaining failure. If verification could not run, name the pending check and why. Stop retrying when there is no new evidence or safe next action. Briefly identify verified repairs and their checks. Preserve the workflow's required output format.
 
 ## Check for a Skills Upkeep update
 
@@ -307,7 +316,7 @@ Keep each skill's existing frontmatter shape and hand edits, including project r
 
 #### Verify
 
-Run the [self-check](#self-check).
+Run the audit [self-check](#self-check). Use its findings in the final [self-review](#self-review) after recording or previewing the ledger changes.
 
 #### Record
 
