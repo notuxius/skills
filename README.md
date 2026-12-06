@@ -101,6 +101,8 @@ The feedback workflow is available starting in `v2.2.0`.
 
 ## Update Skills Upkeep
 
+In `v4.2.1`, the downloadable ZIP is included in the immutable GitHub release. [Release notes](https://github.com/notuxius/skills/releases/tag/v4.2.1)
+
 In `v4.2.0`, Skills Upkeep favors existing tools or scripts that return concise results for repeatable work. It can suggest a new script during a review when the expected token savings across repeated runs justify maintaining it. [Release notes](https://github.com/notuxius/skills/releases/tag/v4.2.0)
 
 In `v4.1.0`, skill recommendations include a short comparison of reviewed options, their best use cases, project fit, and caveats. The report explains the recommendation and shows when keeping or adapting the local skill makes sense. [Release notes](https://github.com/notuxius/skills/releases/tag/v4.1.0)
@@ -162,11 +164,19 @@ npx skills add notuxius/skills --skill queue-devops queue-docs --copy
 
 ## Release ZIP
 
-On the default branch, run [Skills Upkeep release ZIP](https://github.com/notuxius/skills/actions/workflows/release-zip.yml) with the planned tag. The workflow checks the skill and telemetry versions and creates the tag for that revision. If you push the tag yourself, wait for **Validate release tag** to pass. Publish the release from the verified tag. The check runs again before packaging.
+On the default branch, run [Skills Upkeep release ZIP](https://github.com/notuxius/skills/actions/workflows/release-zip.yml) with the planned tag. The workflow checks the skill and telemetry versions and creates the tag for that revision. If you push the tag yourself, wait for **Validate release tag** to pass. Use the verified tag when drafting the release.
 
-When a stable `vMAJOR.MINOR.PATCH` release is published, GitHub Actions attaches `skills-upkeep-vMAJOR.MINOR.PATCH.zip` to its [release assets](https://github.com/notuxius/skills/releases). The ZIP contains one file at `skills-upkeep/SKILL.md`, with the workflow guidance, ledger template, examples, and MIT notice inline. The [support queue lab](lab/) and [eval scenarios](evals/skills-upkeep.md) stay in the repository source archive.
+Create a draft release for the verified tag and attach the ZIP before publishing. GitHub locks the assets of an immutable release when it is published. For example, package the skill from the validated `v4.2.1` tag:
 
-Download the [v4.2.0 release ZIP](https://github.com/notuxius/skills/releases/download/v4.2.0/skills-upkeep-v4.2.0.zip) or find the ZIP for a newer version in the [latest release](https://github.com/notuxius/skills/releases/latest). To publish to Agensi, upload the verified ZIP from the existing listing’s edit page in Creator Studio. Set the version and changelog, then compare the files Agensi serves after approval with the ZIP. [Agensi update guide](https://www.agensi.io/docs/updates)
+```sh
+git -c core.autocrlf=false archive --format=zip --prefix=skills-upkeep/ --output=skills-upkeep-v4.2.1.zip v4.2.1:skills/skills-upkeep SKILL.md
+```
+
+Download the draft asset and verify that its `SKILL.md` matches the tagged file before publishing. The release workflow checks the tag again and refreshes the skills.sh listing after confirming the ZIP is attached.
+
+The ZIP contains one file at `skills-upkeep/SKILL.md`, with the workflow guidance, ledger template, examples, and MIT notice inline. The [support queue lab](lab/) and [eval scenarios](evals/skills-upkeep.md) stay in the repository source archive.
+
+Download the [v4.2.1 release ZIP](https://github.com/notuxius/skills/releases/download/v4.2.1/skills-upkeep-v4.2.1.zip) or find the ZIP for a newer version in the [latest release](https://github.com/notuxius/skills/releases/latest). To publish to Agensi, upload the verified ZIP from the existing listing’s edit page in Creator Studio. Set the version and changelog, then compare the files Agensi serves after approval with the ZIP. [Agensi update guide](https://www.agensi.io/docs/updates)
 
 After release validation and ZIP packaging succeed, the workflow temporarily installs the tagged revision to refresh the public skills.sh listing. CI checks every installed file against that revision. After five minutes, a public snapshot that exactly matches another revision on the default branch passes with a warning. The warning identifies the commit and says whether the snapshot is newer or indexing is still pending. An unrecognized snapshot or an unavailable download fails the check. The install sends the Skills CLI's install telemetry and can contribute to the public install count. [skills.sh FAQ](https://skills.sh/docs/faq#how-is-the-leaderboard-ranked)
 
