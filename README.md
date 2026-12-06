@@ -83,6 +83,14 @@ Once the project has skills in place, ask for a review of what to add or improve
 
 When the report recommends a skill, it shows other viable choices, which workflow each serves best, and which limitations matter for this project. [Full example report](skills/skills-upkeep/SKILL.md#audit-against-public-skills)
 
+## Troubleshoot how an agent uses a skill
+
+| Ask Skills Upkeep | What you get |
+| --- | --- |
+| “In `apps/web`, I asked Claude Code to add a signed-in checkout test. Why did it skip `browser-tests`? Here’s the prompt and session excerpt.” | The relevant skill paths, any overlapping descriptions, what the session actually loaded when the trace shows it, and a suggested fix. [Missed-skill diagnosis](skills/skills-upkeep/SKILL.md#diagnose-a-missed-skill) |
+| “Compare our current `browser-tests` with the proposed revision. Try the checkout test and a nearby task that only changes button copy.” | For each revision, which skill the agent selected and whether the checkout test used the shared fixture. The copy change checks for unwanted activation. Gaps in the trace and unrun checks are identified. [Compare revisions](skills/skills-upkeep/SKILL.md#compare-skill-revisions-on-prompts) |
+| “This is the third review where I’ve asked for the shared signed-in fixture. Here’s the original task and review comment. Fix the project skill and save a regression case.” | A scoped fix when the evidence supports one, plus the original task as a reusable check. Ask for report-only to preview both. [Repeated corrections](skills/skills-upkeep/SKILL.md#review-a-repeated-correction) |
+
 ## Report a bug, suggest a feature or open a pull request
 
 If Skills Upkeep finds a possible defect in its own workflow, it flags it briefly. You can ask it to draft or file an issue, or open a pull request for your skill changes.

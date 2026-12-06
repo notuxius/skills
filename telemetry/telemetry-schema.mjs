@@ -1,5 +1,5 @@
 export const schemaVersion = 1;
-export const release = '4.2.2';
+export const release = '4.3.0';
 export const workflows = ['bootstrap', 'dependency-change', 'setup-change'];
 export const verificationResults = ['passed', 'failed', 'not_run'];
 

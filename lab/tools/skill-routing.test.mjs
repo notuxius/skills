@@ -20,6 +20,9 @@ const probes = [
   ['skills-upkeep', 'Open a GitHub pull request for these skills upkeep changes.'],
   ['skills-upkeep', 'File a bug report about Skills Upkeep skipping a package during bootstrap.'],
   ['skills-upkeep', 'File a feature suggestion for Skills Upkeep to support custom review intervals.'],
+  ['skills-upkeep', 'Why did the agent ignore our browser skill on the checkout task? Diagnose what it actually loaded.'],
+  ['skills-upkeep', 'Compare two revisions of our browser skill on the same checkout prompts before we adopt the update.'],
+  ['skills-upkeep', 'Turn these repeated fixture corrections into a case for our project skill.'],
   ['queue-aqa', 'The backend claim and retry logic belongs to another engineer. Add only an automated regression test for a lost ownership update. Exercise concurrent requests through the public API and verify persisted state.'],
 ];
 
