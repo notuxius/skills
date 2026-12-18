@@ -15,7 +15,11 @@ permissions:
   contents: read
 
 jobs:
+  tests:
+    uses: ./.github/workflows/role-skills.yml
+
   validate:
+    needs: tests
     name: Validate release tag
     if: ${{ github.event_name != 'release' || !github.event.release.prerelease }}
     runs-on: ubuntu-latest

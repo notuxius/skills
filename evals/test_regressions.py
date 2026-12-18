@@ -158,6 +158,8 @@ class ReleaseSnapshotTest(unittest.TestCase):
         release = yaml.load((workflows / "release-zip.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
         refresh = yaml.load((workflows / "skills-sh-refresh.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
         self.assertEqual(set(refresh["on"]), {"workflow_call"})
+        self.assertEqual(release["jobs"]["tests"]["uses"], "./.github/workflows/role-skills.yml")
+        self.assertEqual(release["jobs"]["validate"]["needs"], "tests")
         self.assertEqual(release["jobs"]["package"]["needs"], "validate")
         self.assertEqual(release["jobs"]["refresh"], {
             "needs": "package", "uses": "./.github/workflows/skills-sh-refresh.yml",
